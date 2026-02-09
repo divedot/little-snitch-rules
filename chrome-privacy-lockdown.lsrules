@@ -1,0 +1,258 @@
+{
+  "name": "Chrome Privacy Lockdown",
+  "description": "Blocks Google telemetry, tracking, and spying from Chrome while allowing updates, extensions, and normal browsing.",
+  "rules": [
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["update.googleapis.com"],
+      "notes": "Chrome update checks"
+    },
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["dl.google.com"],
+      "notes": "Chrome update downloads"
+    },
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["clients2.google.com"],
+      "notes": "Update checks and CRLSets (certificate revocation lists - security essential)"
+    },
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["redirector.gvt1.com"],
+      "notes": "Google update CDN redirect"
+    },
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["edgedl.me.gvt1.com"],
+      "notes": "Google update CDN downloads"
+    },
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["chrome.google.com"],
+      "notes": "Chrome Web Store - needed for extensions"
+    },
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["chromewebstore.googleapis.com"],
+      "notes": "Extension update checks"
+    },
+    {
+      "action": "allow",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["clients2.googleusercontent.com"],
+      "notes": "Extension and update content delivery"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["clients1.google.com"],
+      "notes": "TELEMETRY: Metrics and usage reporting"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["clients4.google.com"],
+      "notes": "TELEMETRY: Metrics and crash reporting"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["clients5.google.com"],
+      "notes": "TELEMETRY: Metrics reporting"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["clientservices.googleapis.com"],
+      "notes": "TELEMETRY: Field trials, variations, and experiment configs - Google uses this to A/B test features on your browser"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["optimizationguide-pa.googleapis.com"],
+      "notes": "TELEMETRY: Optimization and experiment guidance"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["crash-reports.google.com"],
+      "notes": "TELEMETRY: Crash report uploads"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["crashpad.google.com"],
+      "notes": "TELEMETRY: Crashpad report uploads"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["www.google-analytics.com"],
+      "notes": "TRACKING: Google Analytics"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["ssl.google-analytics.com"],
+      "notes": "TRACKING: Google Analytics (SSL)"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["analytics.google.com"],
+      "notes": "TRACKING: Google Analytics"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["www.googletagmanager.com"],
+      "notes": "TRACKING: Google Tag Manager"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["firebaseinstallations.googleapis.com"],
+      "notes": "TRACKING: Firebase installation tracking"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["firebaselogging-pa.googleapis.com"],
+      "notes": "TRACKING: Firebase event logging"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["footprints-pa.googleapis.com"],
+      "notes": "TRACKING: User activity footprinting"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["csp.withgoogle.com"],
+      "notes": "TELEMETRY: Content Security Policy violation reporting to Google"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["safebrowsing.googleapis.com"],
+      "notes": "TELEMETRY: Safe Browsing - sends URL hashes to Google. We disable this in Chrome settings too."
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["safebrowsing.google.com"],
+      "notes": "TELEMETRY: Safe Browsing"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["sb-ssl.google.com"],
+      "notes": "TELEMETRY: Safe Browsing (SSL)"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["content-autofill.googleapis.com"],
+      "notes": "TELEMETRY: Cloud-based autofill suggestions - sends form data to Google"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["passwords.googleapis.com"],
+      "notes": "TELEMETRY: Password breach check - sends password hashes to Google"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["translate.googleapis.com"],
+      "notes": "TELEMETRY: Translation service - sends page content to Google"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["translate.google.com"],
+      "notes": "TELEMETRY: Translation service"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["people.googleapis.com"],
+      "notes": "TELEMETRY: Google contacts/people API"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["accounts.google.com"],
+      "notes": "TELEMETRY: Google sign-in prompts and account sync. Block since we're not using a Google account."
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["play.googleapis.com"],
+      "notes": "TELEMETRY: Google Play services"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["lens.google.com"],
+      "notes": "TELEMETRY: Google Lens - sends images to Google"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["ogs.google.com"],
+      "notes": "TELEMETRY: One Google Bar / account status"
+    },
+    {
+      "action": "deny",
+      "direction": "outgoing",
+      "process": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "remote-domains": ["chromestatus.com"],
+      "notes": "TELEMETRY: Chrome feature status reporting"
+    }
+  ]
+}
